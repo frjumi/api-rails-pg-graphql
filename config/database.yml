@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: UTF8
+  host: localhost
+  port: 5433
+  username: api_hirer
+  password: <%= ENV.fetch("API_HIRER_DB_PASSWORD") %>
+  timeout: 5000
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: api_rails_pg_graphql_development
+
+test:
+  <<: *default
+  database: api_rails_pg_graphql_test
+
+production:
+  <<: *default
+  database: api_rails_pg_graphql_production

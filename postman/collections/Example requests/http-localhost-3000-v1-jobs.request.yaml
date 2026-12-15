@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:3000/v1/jobs
+description: ""
+url: http://localhost:3000/v1/jobs
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Python Developer\",\r
+
+    \  \"place\": \"Remote\",\r
+
+    \  \"company_id\": 1\r
+
+    }"
+order: 1000
