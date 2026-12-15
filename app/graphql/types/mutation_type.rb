@@ -48,5 +48,28 @@ module Types
       )
     end
 
+    # Создание отклика
+    field :create_apply, Types::ApplyType, null: false do
+      argument :geek_id, ID, required: true
+      argument :job_id, ID, required: true
+      argument :read, Boolean, required: false, default_value: false
+      argument :invited, Boolean, required: false, default_value: false
+    end
+
+    def create_apply(geek_id:, job_id:, read: false, invited: false)
+      geek = Geek.find_by(id: geek_id)
+      job = Job.find_by(id: job_id)
+
+      raise GraphQL::ExecutionError, 'Geek not found' unless geek
+      raise GraphQL::ExecutionError, 'Job not found' unless job
+
+      Apply.create!(
+        geek: geek,
+        job: job,
+        read: read,
+        invited: invited
+      )
+    end
+
   end
 end
