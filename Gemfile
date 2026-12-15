@@ -10,6 +10,9 @@ gem "pg", "~> 1.1"
 
 gem 'graphql'
 
+gem 'sprockets-rails'
+gem 'graphiql-rails', group: :development
+
 # Serialization of models to JSON
 gem "active_model_serializers", "~> 0.10.16"
 

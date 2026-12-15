@@ -8,6 +8,7 @@ module Types
     field :company_id, ID, null: false
     field :deleted, Boolean, null: false
 
+    field :company, Types::CompanyType, null: false
     field :applies, [Types::ApplyType], null: false
   end
 end

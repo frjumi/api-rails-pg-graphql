@@ -1,7 +1,52 @@
-# frozen_string_literal: true
-
 module Types
   class MutationType < Types::BaseObject
+
+    # Создание компании
+    field :create_company, Types::CompanyType, null: false do
+      argument :name, String, required: true
+      argument :location, String, required: true
+    end
+
+    def create_company(name:, location:)
+      Company.create!(
+        name: name,
+        location: location
+      )
+    end
+
+    # Создание вакансии
+    field :create_job, Types::JobType, null: false do
+      argument :name, String, required: true
+      argument :place, String, required: true
+      argument :company_id, ID, required: true
+    end
+
+    def create_job(name:, place:, company_id:)
+      company = Company.find_by(id: company_id)
+
+      raise GraphQL::ExecutionError, 'Company not found' unless company
+
+      Job.create!(
+        name: name,
+        place: place,
+        company: company
+      )
+    end
+
+    # Создание соискателя
+    field :create_geek, Types::GeekType, null: false do
+      argument :name, String, required: true
+      argument :stack, String, required: true
+      argument :resume, String, required: true
+    end
+
+    def create_geek(name:, stack:, resume:)
+      Geek.create!(
+        name: name,
+        stack: stack,
+        resume: resume
+      )
+    end
 
   end
 end
