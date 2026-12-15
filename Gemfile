@@ -8,6 +8,8 @@ gem "rails", "~> 7.1.6"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
 
+gem 'graphql'
+
 # Serialization of models to JSON
 gem "active_model_serializers", "~> 0.10.16"
 

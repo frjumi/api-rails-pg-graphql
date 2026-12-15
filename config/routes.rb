@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  post "/graphql", to: "graphql#execute"
+  get "/graphql", to: "graphql#execute"
 
   scope module: 'api' do
     namespace :v1 do
